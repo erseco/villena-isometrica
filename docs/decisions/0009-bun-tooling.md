@@ -37,6 +37,8 @@ Option 2, in both packages:
 - The viewer gets a linter and a formatter for the first time. The one-off reformat is a separate commit.
 - CI depends on a canary until a stable Bun release ships `bun lint`. A canary regression can turn CI red without a
   repository change.
+- Update (2026-12-19): Bun 1.5.0 ships `bun lint`. Every CI and deploy job, the integration job included, now pins
+  Bun 1.5.0, and the cross-platform check uses `oven/bun:1.5`.
 - Under Bun, Playwright has no watch mode and test console output is missing from traces. The suite used neither.
   The suite has no screenshot baselines; if pixel baselines are added later, the browser still renders them, not the
   runner.

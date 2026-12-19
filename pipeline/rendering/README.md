@@ -175,7 +175,7 @@ container's `node_modules` away from the host's):
 
 ```sh
 docker run --rm --platform linux/amd64 -v "$PWD":/w -v /w/pipeline/rendering/node_modules \
-  -w /w/pipeline/rendering oven/bun:1.4 sh -c "bun ci && bun run render \
+  -w /w/pipeline/rendering oven/bun:1.5 sh -c "bun ci && bun run render \
   --scene ../../tests/fixtures/scene-synthetic --city ../../tests/fixtures/city-synthetic/city.json \
   --out /tmp/r --depth && bun -e 'for (const l of (await Bun.file(\"/tmp/r/render.json\").json()).layers) \
   console.log(l.name, l.pixelSha256)' && bun test"
@@ -211,9 +211,9 @@ need ≈ 8 GB (extrapolated, not run), so render the full city without `--depth`
 | ajv                                                           | 8.20.0              | MIT          | validate `scene.json` and `city.json` against the contract schemas |
 | fast-deep-equal, json-schema-traverse, require-from-string    | 3.1.3, 1.0.0, 2.0.2 | MIT          | ajv dependencies                                                   |
 | fast-uri                                                      | 3.1.9               | BSD-3-Clause | ajv dependency                                                     |
-| @types/bun (dev; brings bun-types, @types/node, undici-types) | 1.4.4               | MIT          | types                                                              |
+| @types/bun (dev; brings bun-types, @types/node, undici-types) | 1.5.0               | MIT          | types                                                              |
 
-Bun 1.4.4 itself runs the package; its bundled zlib encodes the PNGs.
+Bun 1.5.0 itself runs the package; its bundled zlib encodes the PNGs.
 
 `docs/spike-a-threejs.mjs` is the throwaway Three.js spike behind ADR 0006; it is not part of
 the package and needs `three` and `playwright` installed elsewhere.
