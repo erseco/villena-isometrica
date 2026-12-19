@@ -25,7 +25,7 @@ here, with licences, as packages are added:
 | fast-uri 3.1.9 | renderer (runtime, via ajv) | BSD-3-Clause |
 | vite 8.3.8 | viewer (build) | MIT |
 | @playwright/test 1.65.1 | viewer (dev) | Apache-2.0 |
-| @types/bun 1.4.4 (+ bun-types, @types/node, undici-types) | viewer, renderer (dev) | MIT |
+| @types/bun 1.5.0 (+ bun-types, @types/node, undici-types) | viewer, renderer (dev) | MIT |
 | Python packages pinned in `pipeline/uv.lock` | pipeline | see the lock file; transitive licences not yet audited (WP11) |
 
 ## Prior art

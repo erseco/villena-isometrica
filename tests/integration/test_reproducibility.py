@@ -59,8 +59,8 @@ def _docker_ready() -> str | None:
         return "docker is not installed"
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         return "the docker daemon is not running"
-    if subprocess.run(["docker", "image", "inspect", "oven/bun:1.4"], capture_output=True).returncode != 0:
-        return "image oven/bun:1.4 is not present locally (the suite never pulls)"
+    if subprocess.run(["docker", "image", "inspect", "oven/bun:1.5"], capture_output=True).returncode != 0:
+        return "image oven/bun:1.5 is not present locally (the suite never pulls)"
     return None
 
 
@@ -73,7 +73,7 @@ def test_linux_amd64_container_gives_the_same_pixels(run_a, tmp_path):
     out = tmp_path / "container-render"
     out.mkdir()
     cmd = ["docker", "run", "--rm", "--pull", "never", "--platform", "linux/amd64",
-           "-v", f"{H.ROOT}:/w:ro", "-v", f"{out}:/out", "-w", "/w/pipeline/rendering", "oven/bun:1.4",
+           "-v", f"{H.ROOT}:/w:ro", "-v", f"{out}:/out", "-w", "/w/pipeline/rendering", "oven/bun:1.5",
            "bun", "src/cli.ts", "--scene", "/w/tests/fixtures/scene-synthetic",
            "--city", "/w/tests/fixtures/city-synthetic/city.json", "--out", "/out"]
     run = subprocess.run(cmd, capture_output=True, text=True)
